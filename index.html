@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posto de Saúde do Segundo Distrito</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8fafc;
+        }
+
+        :root {
+            --primary-blue: #1e40af;
+            --light-blue: #3b82f6;
+            --health-green: #16a34a;
+            --highlight-yellow: #fbbf24;
+            --white: #ffffff;
+            --light-gray: #f1f5f9;
+            --text-gray: #64748b;
+            --dark-gray: #334155;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--light-blue) 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--highlight-yellow);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .header-contact {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .whatsapp-btn {
+            background: var(--health-green);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .whatsapp-btn:hover {
+            background: #15803d;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 64, 175, 0.9), rgba(59, 130, 246, 0.9)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23e0f2fe" width="1200" height="600"/><circle fill="%23b3e5fc" cx="200" cy="150" r="80" opacity="0.3"/><circle fill="%2381d4fa" cx="800" cy="300" r="120" opacity="0.2"/><circle fill="%234fc3f7" cx="1000" cy="100" r="60" opacity="0.4"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-slogan {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        .btn-primary {
+            background: var(--highlight-yellow);
+            color: var(--primary-blue);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-primary:hover {
+            background: #f59e0b;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(251, 191, 36, 0.4);
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h3 {
+            font-size: 2.2rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Atendimentos */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--health-green);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--health-green);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .service-card h4 {
+            font-size: 1.4rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .service-schedule {
+            background: var(--light-gray);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .schedule-days {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .day-tag {
+            background: var(--health-green);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .day-tag.unavailable {
+            background: var(--text-gray);
+        }
+
+        /* Equipe */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .team-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--light-blue), var(--health-green));
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            border: 4px solid var(--light-gray);
+        }
+
+        .team-card h4 {
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .team-role {
+            color: var(--health-green);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .team-description {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover .team-description {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Campanhas */
+        .campaigns-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .campaign-banner {
+            border-radius: 15px;
+            padding: 30px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .campaign-banner:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .campaign-vaccination {
+            background: linear-gradient(135deg, var(--health-green), #22c55e);
+        }
+
+        .campaign-prevention {
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+        }
+
+        .campaign-wellness {
+            background: linear-gradient(135deg, var(--highlight-yellow), #fbbf24);
+            color: var(--primary-blue);
+        }
+
+        .campaign-banner h4 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .campaign-date {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-top: 15px;
+        }
+
+        /* UBS */
+        .ubs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .ubs-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .ubs-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .ubs-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--light-blue), var(--health-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .ubs-content {
+            padding: 25px;
+        }
+
+        .ubs-card h4 {
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .ubs-info {
+            margin-bottom: 20px;
+        }
+
+        .ubs-info p {
+            color: var(--text-gray);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ubs-services {
+            background: var(--light-gray);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .ubs-services h5 {
+            color: var(--primary-blue);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .ubs-services ul {
+            list-style: none;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        .ubs-services li {
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ubs-services li:before {
+            content: "✓";
+            color: var(--health-green);
+            font-weight: bold;
+        }
+
+        .ubs-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-maps,
+        .btn-phone {
+            flex: 1;
+            padding: 12px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 120px;
+        }
+
+        .btn-maps {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-phone {
+            background: var(--health-green);
+            color: white;
+        }
+
+        .btn-maps:hover,
+        .btn-phone:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-gray);
+            color: white;
+            padding: 50px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--highlight-yellow);
+            font-weight: 600;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo i {
+            font-size: 2rem;
+            color: var(--highlight-yellow);
+        }
+
+        .footer-motto {
+            font-style: italic;
+            color: var(--light-blue);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .quick-links {
+            list-style: none;
+        }
+
+        .quick-links li {
+            margin-bottom: 10px;
+        }
+
+        .quick-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quick-links a:hover {
+            color: var(--highlight-yellow);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #475569;
+            padding-top: 20px;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+
+            .hero-slogan {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+
+            .services-grid,
+            .team-grid,
+            .campaigns-grid,
+            .ubs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ubs-buttons {
+                flex-direction: column;
+            }
+
+            .btn-maps,
+            .btn-phone {
+                flex: none;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-card,
+        .team-card,
+        .campaign-banner,
+        .ubs-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .service-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .service-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .team-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .team-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .team-card:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-hospital"></i>
+                    <div class="logo-text">
+                        <h1>Posto de Saúde do Segundo Distrito</h1>
+                        <p>Saúde mais perto de você</p>
+                    </div>
+                </div>
+                <div class="header-contact">
+                    <a href="https://wa.me/5511999999999" class="whatsapp-btn" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                        Contato
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Cuidando da nossa comunidade</h2>
+                <p class="hero-slogan">Cuidando da nossa comunidade todos os dias</p>
+                <div class="hero-buttons">
+                    <a href="#atendimentos" class="btn-primary">
+                        <i class="fas fa-clock"></i>
+                        Ver Horários
+                    </a>
+                    <a href="https://wa.me/5511999999999" class="btn-secondary" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- Atendimentos -->
+<section id="atendimentos" class="section">
+    <div class="container">
+        <div class="section-title">
+            <h3>Nossos Atendimentos</h3>
+            <p>Oferecemos diversos serviços de saúde para cuidar de você e sua família</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <h4>Clínica Geral</h4>
+                <p>Atendimento de rotina, prevenção e acompanhamento da sua saúde.</p>
+                <div class="service-schedule">
+                    <strong>Horários:</strong> 8h às 12h
+                    <div class="schedule-days">
+                        <span class="day-tag">SEG</span>
+                        <span class="day-tag">TER</span>
+                        <span class="day-tag">QUA</span>
+                        <span class="day-tag unavailable">QUI</span>
+                        <span class="day-tag unavailable">SEX</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-baby"></i>
+                </div>
+                <h4>Enfermeiro Obstetra</h4>
+                <p>Cuidado especializado para gestantes e saúde materna.</p>
+                <div class="service-schedule">
+                    <strong>Horários:</strong> 8h às 12h
+                    <div class="schedule-days">
+                        <span class="day-tag">SEG</span>
+                        <span class="day-tag">TER</span>
+                        <span class="day-tag unavailable">QUA</span>
+                        <span class="day-tag">QUI</span>
+                        <span class="day-tag unavailable">SEX</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-tooth"></i>
+                </div>
+                <h4>Odontologia</h4>
+                <p>Cuide do seu sorriso com atendimento odontológico completo.</p>
+                <div class="service-schedule">
+                    <strong>Horários:</strong> 8h às 12h
+                    <div class="schedule-days">
+                        <span class="day-tag">SEG</span>
+                        <span class="day-tag">TER</span>
+                        <span class="day-tag">QUA</span>
+                        <span class="day-tag">QUI</span>
+                        <span class="day-tag">SEX</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-apple-alt"></i>
+                </div>
+                <h4>Nutricionista</h4>
+                <p>Orientação nutricional para uma vida mais saudável.</p>
+                <div class="service-schedule">
+                    <strong>Atendimento quinzenal:</strong> 8h às 12h
+                    <div class="schedule-days">
+                        <span class="day-tag unavailable">SEG</span>
+                        <span class="day-tag unavailable">TER</span>
+                        <span class="day-tag unavailable">QUA</span>
+                        <span class="day-tag unavailable">QUI</span>
+                        <span class="day-tag">SEX</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h4>Psicóloga</h4>
+                <p>Apoio psicológico para sua saúde mental e bem-estar.</p>
+                <div class="service-schedule">
+                    <strong>Atendimento quinzenal:</strong> 8h às 12h
+                    <div class="schedule-days">
+                        <span class="day-tag unavailable">SEG</span>
+                        <span class="day-tag unavailable">TER</span>
+                        <span class="day-tag">QUA</span>
+                        <span class="day-tag unavailable">QUI</span>
+                        <span class="day-tag unavailable">SEX</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Equipe -->
+<section id="equipe" class="section" style="background: var(--light-gray);">
+    <div class="container">
+        <div class="section-title">
+            <h3>Nossa Equipe</h3>
+            <p>Profissionais dedicados e experientes cuidando da sua saúde</p>
+        </div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-photo">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <h4>Dra. Ana Valéria</h4>
+                <p class="team-role">Clínica Geral</p>
+                <p class="team-description">Médica clínica geral com 10 anos de experiência, especializada em atendimento de rotina, prevenção e acompanhamento da saúde.</p>
+            </div>
+
+            <div class="team-card">
+                <div class="team-photo">
+                    <i class="fas fa-baby"></i>
+                </div>
+                <h4>Isaac</h4>
+                <p class="team-role">Enfermeiro Obstetra</p>
+                <p class="team-description">Enfermeiro obstetra especializado em cuidado materno-infantil, com foco em gestação, parto e puerpério.</p>
+            </div>
+
+            <div class="team-card">
+                <div class="team-photo">
+                    <i class="fas fa-tooth"></i>
+                </div>
+                <h4>Dra. Samantha Tavares</h4>
+                <p class="team-role">Odontologia</p>
+                <p class="team-description">Cirurgiã-dentista oferecendo atendimento odontológico completo para toda a família.</p>
+            </div>
+
+            <div class="team-card">
+                <div class="team-photo">
+                    <i class="fas fa-apple-alt"></i>
+                </div>
+                <h4>Nutricionista</h4>
+                <p class="team-role">Nutrição</p>
+                <p class="team-description">Profissional especializado em orientação nutricional para promover hábitos alimentares saudáveis e qualidade de vida.</p>
+            </div>
+
+            <div class="team-card">
+                <div class="team-photo">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h4>Psicóloga</h4>
+                <p class="team-role">Psicologia</p>
+                <p class="team-description">Profissional dedicada ao apoio psicológico, promovendo saúde mental, autoconhecimento e bem-estar emocional.</p>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- Campanhas -->
+    <section id="campanhas" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h3>Campanhas e Avisos</h3>
+                <p>Fique por dentro das nossas campanhas de saúde e avisos importantes</p>
+            </div>
+            <div class="campaigns-grid">
+                <div class="campaign-banner campaign-vaccination">
+                    <h4><i class="fas fa-syringe"></i> Campanha de Vacinação</h4>
+                    <p>Vacina contra a gripe disponível para idosos acima de 60 anos e grupos prioritários. Traga
+                        documento de identidade e cartão de vacinação.</p>
+                    <span class="campaign-date">Até 30 de Dezembro</span>
+                </div>
+
+                <div class="campaign-banner campaign-prevention">
+                    <h4><i class="fas fa-ribbon"></i> Outubro Rosa</h4>
+                    <p>Mês de conscientização sobre o câncer de mama. Exames preventivos disponíveis. Agende sua
+                        consulta e cuide da sua saúde!</p>
+                    <span class="campaign-date">Todo mês de Outubro</span>
+                </div>
+
+                <div class="campaign-banner campaign-wellness">
+                    <h4><i class="fas fa-heart"></i> Programa Bem-Estar</h4>
+                    <p>Grupo de caminhada e atividades físicas todas as terças e quintas às 7h. Participe e melhore sua
+                        qualidade de vida!</p>
+                    <span class="campaign-date">Terças e Quintas - 7h</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UBS -->
+    <section id="ubs" class="section" style="background: var(--light-gray);">
+        <div class="container">
+            <div class="section-title">
+                <h3>UBS do Segundo Distrito</h3>
+                <p>Conheça nossas unidades básicas de saúde e os serviços disponíveis</p>
+            </div>
+            <div class="ubs-grid">
+                <div class="ubs-card">
+                    <div class="ubs-image">
+                        <i class="fas fa-hospital-alt"></i>
+                    </div>
+                    <div class="ubs-content">
+                        <h4>UBS Central</h4>
+                        <div class="ubs-info">
+                            <p><i class="fas fa-map-marker-alt"></i> Rua Principal, 123 - Centro</p>
+                            <p><i class="fas fa-phone"></i> (11) 3456-7890</p>
+                            <p><i class="fas fa-clock"></i> 7h às 17h - Segunda a Sexta</p>
+                        </div>
+                        <div class="ubs-services">
+                            <h5>Serviços Disponíveis:</h5>
+                            <ul>
+                                <li>Clínica Geral</li>
+                                <li>Enfermagem</li>
+                                <li>Odontologia</li>
+                                <li>Fisioterapia</li>
+                                <li>Nutricionista</li>
+                                <li>Psicóloga</li>
+
+
+                            </ul>
+                        </div>
+                        <div class="ubs-buttons">
+                            <a href="https://maps.google.com/?q=UBS+Central+Segundo+Distrito" class="btn-maps"
+                                target="_blank">
+                                <i class="fas fa-map-marked-alt"></i> Maps
+                            </a>
+                            <a href="tel:1134567890" class="btn-phone">
+                                <i class="fas fa-phone"></i> Ligar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ubs-card">
+                    <div class="ubs-image">
+                        <i class="fas fa-clinic-medical"></i>
+                    </div>
+                    <div class="ubs-content">
+                        <h4>UBS Vila Nova</h4>
+                        <div class="ubs-info">
+                            <p><i class="fas fa-map-marker-alt"></i> Av. das Flores, 456 - Vila Nova</p>
+                            <p><i class="fas fa-phone"></i> (11) 3456-7891</p>
+                            <p><i class="fas fa-clock"></i> 7h às 16h - Segunda a Sexta</p>
+                        </div>
+                        <div class="ubs-services">
+                            <h5>Serviços Disponíveis:</h5>
+                            <ul>
+                                <li>Clínica Geral</li>
+                                <li>Ginecologia</li>
+                                <li>Cardiologia</li>
+                                <li>Vacinação</li>
+                            </ul>
+                        </div>
+                        <div class="ubs-buttons">
+                            <a href="https://maps.google.com/?q=UBS+Vila+Nova+Segundo+Distrito" class="btn-maps"
+                                target="_blank">
+                                <i class="fas fa-map-marked-alt"></i> Maps
+                            </a>
+                            <a href="tel:1134567891" class="btn-phone">
+                                <i class="fas fa-phone"></i> Ligar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ubs-card">
+                    <div class="ubs-image">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                    <div class="ubs-content">
+                        <h4>UBS Jardim Esperança</h4>
+                        <div class="ubs-info">
+                            <p><i class="fas fa-map-marker-alt"></i> Rua da Esperança, 789 - Jardim</p>
+                            <p><i class="fas fa-phone"></i> (11) 3456-7892</p>
+                            <p><i class="fas fa-clock"></i> 8h às 17h - Segunda a Sexta</p>
+                        </div>
+                        <div class="ubs-services">
+                            <h5>Serviços Disponíveis:</h5>
+                            <ul>
+                                <li>Clínica Geral</li>
+                                <li>Pediatria</li>
+                                <li>Odontologia</li>
+                                <li>Programa Saúde da Família</li>
+                            </ul>
+                        </div>
+                        <div class="ubs-buttons">
+                            <a href="https://maps.google.com/?q=UBS+Jardim+Esperança+Segundo+Distrito" class="btn-maps"
+                                target="_blank">
+                                <i class="fas fa-map-marked-alt"></i> Maps
+                            </a>
+                            <a href="tel:1134567892" class="btn-phone">
+                                <i class="fas fa-phone"></i> Ligar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-hospital"></i>
+                        <div>
+                            <h4>Posto de Saúde do Segundo Distrito</h4>
+                        </div>
+                    </div>
+                    <p class="footer-motto">"Saúde mais perto de você"</p>
+                    <p>Cuidando da nossa comunidade com dedicação, profissionalismo e carinho. Sua saúde é nossa
+                        prioridade.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul class="quick-links">
+                        <li><a href="#atendimentos"><i class="fas fa-stethoscope"></i> Atendimentos</a></li>
+                        <li><a href="#equipe"><i class="fas fa-users"></i> Nossa Equipe</a></li>
+                        <li><a href="#campanhas"><i class="fas fa-bullhorn"></i> Campanhas</a></li>
+                        <li><a href="#ubs"><i class="fas fa-map-marker-alt"></i> Localização</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contato Rápido</h4>
+                    <ul class="quick-links">
+                        <li><a href="https://wa.me/5511999999999" target="_blank"><i class="fab fa-whatsapp"></i>
+                                WhatsApp</a></li>
+                        <li><a href="tel:1134567890"><i class="fas fa-phone"></i> (11) 3456-7890</a></li>
+                        <li><a href="mailto:saude@segundodistrito.gov.br"><i class="fas fa-envelope"></i> E-mail</a>
+                        </li>
+                        <li><a href="https://maps.google.com/?q=Posto+Saúde+Segundo+Distrito" target="_blank"><i
+                                    class="fas fa-map-marked-alt"></i> Como Chegar</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Posto de Saúde do Segundo Distrito. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animação de entrada dos cards quando entram na viewport
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar todos os cards
+        document.querySelectorAll('.service-card, .team-card, .campaign-banner, .ubs-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Efeito de hover nos botões
+        document.querySelectorAll('.btn-primary, .btn-secondary, .whatsapp-btn, .btn-maps, .btn-phone').forEach(btn => {
+            btn.addEventListener('mouseenter', function () {
+                this.style.transform = 'translateY(-2px)';
+            });
+
+            btn.addEventListener('mouseleave', function () {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Destacar seção ativa no scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPos = window.scrollY + 100;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    // Remover classe ativa de todos os links
+                    document.querySelectorAll('a[href^="#"]').forEach(link => {
+                        link.classList.remove('active');
+                    });
+
+                    // Adicionar classe ativa ao link correspondente
+                    const activeLink = document.querySelector(`a[href="#${sectionId}"]`);
+                    if (activeLink) {
+                        activeLink.classList.add('active');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
